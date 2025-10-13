@@ -26,8 +26,8 @@ export default function EchoForm() {
       if (!res.ok) throw new Error(`POST /health HTTP ${res.status}`);
       const data: { message: string } = await res.json();
       setMsg(data.message);
-    } catch (e: any) {
-      setErr(e?.message ?? "POST failed");
+    } catch (e: unknown) {
+      setErr((e as Error).message);
     } finally {
       setBusy(false);
     }
