@@ -1,10 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import React, { useState } from "react";
 
 export default function LoginPage() {
   const [userName, setUserName] = useState("");
   const [password, setPassword] = useState("");
+  const UserSignInRequest = async (e: React.FormEvent<HTMLButtonElement>) => {};
   return (
     <>
       <main>Its login page</main>
@@ -31,6 +32,7 @@ export default function LoginPage() {
         userName: {userName}
         password: {password}
       </div>
+      <button onSubmit={UserSignInRequest}>ログイン</button>
     </>
   );
 }
