@@ -3,23 +3,36 @@
 import React, { useState } from "react";
 
 export default function LoginPage() {
-  const [userName, setUserName] = useState("");
+  const [userEmail, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const UserSignInRequest = async (e: React.FormEvent<HTMLButtonElement>) => {};
+  const UserSignInRequest = async () => {
+    await fetch("http://localhost:3000/users/sign_in", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
+      credentials: "include",
+      body: JSON.stringify({
+        user: {
+          email: userEmail,
+          password: password,
+        },
+      }),
+    });
+  };
+
   return (
     <>
       <main>Its login page</main>
-      <form id="user-name-form">
+      <form id="login-form" onSubmit={UserSignInRequest}>
         <input
-          name="userName"
-          value={userName}
-          onChange={(e) => setUserName(e.target.value)}
+          name="userEmail"
+          value={userEmail}
+          onChange={(e) => setEmail(e.target.value)}
           placeholder="enter your name"
           style={{ background: "white" }}
         />
-      </form>
-
-      <form id="password-form">
         <input
           name="password"
           value={password}
@@ -27,12 +40,12 @@ export default function LoginPage() {
           placeholder="enter your password"
           style={{ background: "white" }}
         />
+        <button type="submit">ログイン</button>
       </form>
       <div>
-        userName: {userName}
+        userName: {userEmail}
         password: {password}
       </div>
-      <button onSubmit={UserSignInRequest}>ログイン</button>
     </>
   );
 }
