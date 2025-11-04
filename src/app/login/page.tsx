@@ -5,21 +5,29 @@ import React, { useState } from "react";
 export default function LoginPage() {
   const [userEmail, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const UserSignInRequest = async () => {
-    await fetch("http://localhost:3000/users/sign_in", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Accept: "application/json",
-      },
-      credentials: "include",
-      body: JSON.stringify({
-        user: {
-          email: userEmail,
-          password: password,
+  const UserSignInRequest = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    try {
+      const res = await fetch("http://localhost:3000/users/sign_in", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
         },
-      }),
-    });
+        credentials: "include",
+        body: JSON.stringify({
+          user: {
+            email: userEmail,
+            password: password,
+          },
+        }),
+      });
+
+      console.log(res);
+      console.log(await res.text());
+    } catch (err) {
+      console.log(err);
+    }
   };
 
   return (
