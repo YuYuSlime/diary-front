@@ -1,8 +1,10 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import React, { useState } from "react";
 
 export default function LoginPage() {
+  const router = useRouter();
   const [userEmail, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const UserSignInRequest = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -22,9 +24,10 @@ export default function LoginPage() {
           },
         }),
       });
-
       console.log(res);
       console.log(await res.text());
+
+      router.push("/conversations");
     } catch (err) {
       console.log(err);
     }
