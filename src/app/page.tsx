@@ -36,13 +36,35 @@ export default function Home() {
   }
 
   return (
-    <main style={{ padding: 16 }}>
-      <Status
-        nickname={data.nickname}
-        activities={data.activities}
-        currentExperience={data.current_experience}
-        maxExperience={data.specie_data.max_experience}
-      />
+    <main
+      style={{
+        position: "relative",
+        width: "100vw",
+        height: "100vh",
+        padding: 0,
+        margin: 0,
+        overflow: "hidden",
+      }}
+    >
+      <div
+        style={{
+          position: "absolute",
+          top: "0",
+          left: "0",
+          width: "33.33vw",
+          height: "25vh",
+          padding: "4px",
+          boxSizing: "border-box",
+          border: "4px",
+        }}
+      >
+        <Status
+          nickname={data.nickname}
+          activities={data.activities}
+          currentExperience={data.current_experience}
+          maxExperience={data.specie_data.max_experience}
+        />
+      </div>
     </main>
   );
 }

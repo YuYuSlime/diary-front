@@ -2,6 +2,7 @@
 
 import React from "react";
 import type { Activity } from "@/types/monster";
+import { CurrentExperienceBar } from "./CurrentExperienceBar";
 
 type StatusProps = {
   nickname: string;
@@ -20,7 +21,7 @@ export const Status: React.FC<StatusProps> = ({
   return (
     <section>
       <header style={{ marginBottom: "8px" }}>
-        <h1
+        <h4
           style={{
             fontSize: "20px",
             fontWeight: 600,
@@ -28,10 +29,11 @@ export const Status: React.FC<StatusProps> = ({
           }}
         >
           {nickname}
-        </h1>
-        <div>
-          {currentExperience}, {maxExperience}
-        </div>
+        </h4>
+        <CurrentExperienceBar
+          currentExperience={currentExperience}
+          maxExperience={maxExperience}
+        ></CurrentExperienceBar>
       </header>
     </section>
   );
