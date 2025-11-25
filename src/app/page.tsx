@@ -77,7 +77,7 @@ export default function Home() {
           color: "#ffffff",
           padding: 8,
           boxSizing: "border-box",
-          overflowY: "auto", // スクロール可能
+          overflowY: "auto",
         }}
       >
         <ChatSection
