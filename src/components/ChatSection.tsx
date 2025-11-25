@@ -7,12 +7,15 @@ type ChatSectionProps = {
 
 import type { ChatItem } from "@/types/chat";
 import ChatsGrowthsLog from "./ChatsGrowthsLog";
+import InputChatForm from "./InputChatForm";
 
 const ChatSection: React.FC<ChatSectionProps> = ({
   nickname,
   onGrowthApplied,
 }) => {
   const [chats, setChats] = useState<ChatItem[]>([]);
+  const [inputText, setInputText] = useState("");
+  const [isSending, setIsSending] = useState(false);
   const getUsersChats = async () => {
     try {
       const res = await fetch("/api/v1/chats", {
@@ -34,6 +37,41 @@ const ChatSection: React.FC<ChatSectionProps> = ({
     }
   };
 
+  const postUsersChat = async () => {
+    const trimmed = inputText.trim();
+    if (!trimmed || isSending) return;
+
+    setIsSending(true);
+    try {
+      const res = await fetch("/api/v1/chats", {
+        method: "POST",
+        credentials: "include",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({ message: trimmed }),
+      });
+
+      const json = await res.json();
+      const newChat = json.chat as ChatItem;
+      console.log("POST /api/v1/chats response:", newChat);
+      setChats((prev) => [...prev, newChat]);
+
+      if (!res.ok) {
+        console.error("chat post failed:", res.status, json);
+        return;
+      }
+
+      setInputText("");
+      onGrowthApplied();
+    } catch (err) {
+      console.error("failed to post /api/v1/chats:", err);
+    } finally {
+      setIsSending(false);
+    }
+  };
+
   useEffect(() => {
     getUsersChats();
   }, []);
@@ -52,7 +90,7 @@ const ChatSection: React.FC<ChatSectionProps> = ({
           marginBottom: "8px",
         }}
       >
-        {nickname} 成長記録
+        {nickname} の成長記録
       </div>
       <div
         style={{
@@ -63,12 +101,20 @@ const ChatSection: React.FC<ChatSectionProps> = ({
         <ChatsGrowthsLog chats={chats} nickname={nickname} />
       </div>
 
-      <div>{/* TODO: InputMessageForm を入れる */}</div>
+      <div
+        style={{
+          marginTop: "4px",
+        }}
+      >
+        <InputChatForm
+          value={inputText}
+          onChange={setInputText}
+          onSubmit={postUsersChat}
+          disabled={isSending}
+        />
+      </div>
     </div>
   );
 };
 
 export default ChatSection;
-function getUsersChats() {
-  throw new Error("Function not implemented.");
-}

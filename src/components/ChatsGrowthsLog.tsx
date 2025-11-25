@@ -14,7 +14,6 @@ const ChatsGrowthsLog: React.FC<ChatsGrowthsLogProps> = ({
   chats,
   nickname,
 }) => {
-  console.log("chat ChatsGrowthsLog", chats);
   if (!chats.length) {
     return (
       <div style={{ fontSize: "12px", opacity: 0.8 }}>
