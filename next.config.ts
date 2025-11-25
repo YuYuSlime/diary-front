@@ -4,7 +4,10 @@ const nextConfig: NextConfig = {
   async rewrites() {
     
     return[
-      { source: "/health", destination: "http://localhost:3000/health"}
+           {
+        source: "/api/:path*",
+        destination: "http://localhost:3000/api/:path*",
+      },
     ]
   },
 };
