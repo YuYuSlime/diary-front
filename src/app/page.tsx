@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import type { CurrentMonsterResponse } from "@/types/monster";
 import { Status } from "@/components/Status";
+import ChatSection from "@/components/ChatSection";
 
 export default function Home() {
   const router = useRouter();
@@ -26,6 +27,10 @@ export default function Home() {
   useEffect(() => {
     fetchMonster();
   }, []);
+
+  const handleGrowthApplied = () => {
+    fetchMonster();
+  };
 
   if (!data) {
     return (
@@ -63,6 +68,21 @@ export default function Home() {
           activities={data.activities}
           currentExperience={data.current_experience}
           maxExperience={data.specie_data.max_experience}
+        />
+      </div>
+      <div
+        style={{
+          flex: 1,
+          backgroundColor: "#000000",
+          color: "#ffffff",
+          padding: 8,
+          boxSizing: "border-box",
+          overflowY: "auto", // スクロール可能
+        }}
+      >
+        <ChatSection
+          nickname={data.nickname}
+          onGrowthApplied={handleGrowthApplied}
         />
       </div>
     </main>
