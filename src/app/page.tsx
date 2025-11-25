@@ -1,24 +1,10 @@
 "use client";
-import { redirect } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-type Activity = {
-  activity_genre_id: number;
-  activity_name: string | null;
-  experience: number;
-};
-
-type SpecieData = {
-  image_url: string;
-  max_experience: number;
-};
-
-type CurrentMonsterResponse = {
-  nickname: string;
-  current_experience: number;
-  activities: Activity[];
-  specie_data: SpecieData;
-};
+import type { CurrentMonsterResponse } from "@/types/monster";
+import { Status } from "@/components/Status";
+import ChatSection from "@/components/ChatSection";
+import Image from "next/image";
 
 export default function Home() {
   const router = useRouter();
@@ -32,22 +18,100 @@ export default function Home() {
     if (res.status === 401) {
       router.push("/login");
     }
-
     if (!res.ok) {
       throw new Error(`GET /api/v1/current_monster HTTP ${res.status}`);
     }
 
-    const json = await res.json();
+    const json: CurrentMonsterResponse = await res.json();
     setData(json);
   };
   useEffect(() => {
     fetchMonster();
   }, []);
 
+  const handleGrowthApplied = () => {
+    fetchMonster();
+  };
+
+  if (!data) {
+    return (
+      <main style={{ padding: 16 }}>
+        <div>Loading...</div>
+      </main>
+    );
+  }
+
   return (
-    <main style={{ padding: 16 }}>
-      <div>
-        <pre>{JSON.stringify(data, null, 2)}</pre>
+    <main
+      style={{
+        position: "relative",
+        width: "100vw",
+        height: "100vh",
+        padding: 0,
+        margin: 0,
+        overflow: "hidden",
+      }}
+    >
+      <div
+        style={{
+          position: "absolute",
+          top: "0",
+          left: "0",
+          width: "33.33vw",
+          height: "25vh",
+          padding: "4px",
+          boxSizing: "border-box",
+          border: "4px",
+        }}
+      >
+        <Status
+          nickname={data.nickname}
+          activities={data.activities}
+          currentExperience={data.current_experience}
+          maxExperience={data.specie_data.max_experience}
+        />
+      </div>
+      <div
+        style={{
+          position: "absolute",
+          top: "10vh",
+          left: "50%",
+          transform: "translateX(-50%)",
+          width: "40vw",
+          height: "30vh",
+          display: "flex",
+          justifyContent: "center",
+          alignItems: "center",
+          pointerEvents: "none",
+        }}
+      >
+        <Image
+          src={`/monster_pics/${data.specie_data.image_url}`}
+          alt={data.nickname}
+          width={200}
+          height={200}
+          style={{ objectFit: "contain" }}
+          priority
+        />
+      </div>
+      <div
+        style={{
+          position: "absolute",
+          bottom: 0,
+          left: 0,
+          width: "100vw",
+          height: "50vh",
+          backgroundColor: "#000000",
+          color: "#ffffff",
+          padding: 8,
+          boxSizing: "border-box",
+          overflowY: "auto",
+        }}
+      >
+        <ChatSection
+          nickname={data.nickname}
+          onGrowthApplied={handleGrowthApplied}
+        />
       </div>
     </main>
   );

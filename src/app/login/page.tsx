@@ -38,29 +38,55 @@ export default function LoginPage() {
   };
 
   return (
-    <>
-      <main>Its login page</main>
-      <form id="login-form" onSubmit={UserSignInRequest}>
-        <input
-          name="userEmail"
-          value={userEmail}
-          onChange={(e) => setEmail(e.target.value)}
-          placeholder="enter your name"
-          style={{ background: "white" }}
-        />
-        <input
-          name="password"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          placeholder="enter your password"
-          style={{ background: "white" }}
-        />
-        <button type="submit">ログイン</button>
-      </form>
-      <div>
-        userName: {userEmail}
-        password: {password}
+    <main className="page-center">
+      <div className="card">
+        <h1 className="card-title">ログイン</h1>
+        <p className="card-subtitle">
+          メールアドレスとパスワードを入力してください。
+        </p>
+
+        <form id="login-form" onSubmit={UserSignInRequest}>
+          <div className="form-field">
+            <label htmlFor="email" className="form-label">
+              メールアドレス
+            </label>
+            <input
+              id="email"
+              name="userEmail"
+              className="input-text"
+              value={userEmail}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="example@email.com"
+            />
+          </div>
+
+          <div className="form-field">
+            <label htmlFor="password" className="form-label">
+              パスワード
+            </label>
+            <input
+              id="password"
+              type="password"
+              name="password"
+              className="input-text"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              placeholder="••••••••"
+            />
+          </div>
+
+          <button type="submit" className="btn btn-primary">
+            ログイン
+          </button>
+        </form>
+        <button
+          type="button"
+          className="btn btn-secondary"
+          onClick={() => router.push("/sign-up")}
+        >
+          アカウントを作成
+        </button>
       </div>
-    </>
+    </main>
   );
 }
