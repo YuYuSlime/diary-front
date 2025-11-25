@@ -10,7 +10,7 @@ export default function LoginPage() {
   const UserSignInRequest = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     try {
-      const res = await fetch("http://localhost:3000/sign_in", {
+      const res = await fetch("/api/v1/sign_in", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -24,10 +24,14 @@ export default function LoginPage() {
           },
         }),
       });
-      console.log(res);
-      console.log(await res.text());
+      const bodyText = await res.text();
+      console.log("body:", bodyText);
 
-      router.push("/conversations");
+      if (res.status === 200) {
+        router.push("/");
+      } else {
+        console.error("login failed, status:", res.status);
+      }
     } catch (err) {
       console.log(err);
     }
