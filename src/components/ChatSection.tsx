@@ -65,7 +65,7 @@ const ChatSection: React.FC<ChatSectionProps> = ({
           marginBottom: "8px",
         }}
       >
-        {nickname} との会話ログ
+        {nickname} 成長記録
       </div>
       <div style={{ flex: 1 }}>{/* TODO: ChatGrowthsLog を入れる */}</div>
 

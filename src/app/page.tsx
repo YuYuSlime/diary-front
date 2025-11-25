@@ -72,7 +72,11 @@ export default function Home() {
       </div>
       <div
         style={{
-          flex: 1,
+          position: "absolute",
+          bottom: 0,
+          left: 0,
+          width: "100vw",
+          height: "50vh",
           backgroundColor: "#000000",
           color: "#ffffff",
           padding: 8,
