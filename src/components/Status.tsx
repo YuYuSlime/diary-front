@@ -1,8 +1,9 @@
 // components/Status.tsx
 
-import React from "react";
+import React, { act } from "react";
 import type { Activity } from "@/types/monster";
 import { CurrentExperienceBar } from "./CurrentExperienceBar";
+import { ExperiencesPerGenres } from "./ExperiencesPerGenres";
 
 type StatusProps = {
   nickname: string;
@@ -30,6 +31,7 @@ export const Status: React.FC<StatusProps> = ({
         >
           {nickname}
         </h4>
+        <ExperiencesPerGenres activities={activities}></ExperiencesPerGenres>
         <CurrentExperienceBar
           currentExperience={currentExperience}
           maxExperience={maxExperience}
