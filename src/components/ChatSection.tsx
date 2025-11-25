@@ -7,18 +7,8 @@ type ChatSectionProps = {
   onGrowthApplied: () => void;
 };
 
-type GrowthLog = {
-  users_monster_id: number;
-  activity_genre_id: number;
-  experience: number;
-  chat_id?: number;
-};
-
-type ChatItem = {
-  chat_id: number;
-  content: string;
-  growths: GrowthLog[];
-};
+import type { ChatItem } from "@/types/chat";
+import ChatsGrowthsLog from "./ChatsGrowthsLog";
 
 const ChatSection: React.FC<ChatSectionProps> = ({
   nickname,
@@ -38,7 +28,6 @@ const ChatSection: React.FC<ChatSectionProps> = ({
       }
 
       const json = await res.json();
-      console.log("GET /api/v1/chats response:", json);
 
       const items = json.chats as ChatItem[];
       setChats(items);
@@ -67,7 +56,14 @@ const ChatSection: React.FC<ChatSectionProps> = ({
       >
         {nickname} 成長記録
       </div>
-      <div style={{ flex: 1 }}>{/* TODO: ChatGrowthsLog を入れる */}</div>
+      <div
+        style={{
+          flex: 1,
+          overflowY: "auto",
+        }}
+      >
+        <ChatsGrowthsLog chats={chats} nickname={nickname} />
+      </div>
 
       <div>{/* TODO: InputMessageForm を入れる */}</div>
     </div>
