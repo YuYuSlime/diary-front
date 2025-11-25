@@ -81,3 +81,28 @@ body {
   transform: translateY(1px);
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
 }
+
+/* サブ：アカウント作成ボタン */
+.btn-secondary {
+  width: 100%;
+  margin-top: 12px;
+  background-color: transparent;
+  color: #6b5c4a;
+  border: 1px solid #d1c7b7;
+  box-shadow: none;
+}
+
+.btn-secondary:hover {
+  background-color: #f5ebdc;
+}
+
+.btn-secondary:active {
+  background-color: #ecdfcc;
+  transform: translateY(1px);
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+  box-shadow: none;
+}

@@ -79,6 +79,13 @@ export default function LoginPage() {
             ログイン
           </button>
         </form>
+        <button
+          type="button"
+          className="btn btn-secondary"
+          onClick={() => router.push("/sign-up")}
+        >
+          アカウントを作成
+        </button>
       </div>
     </main>
   );
