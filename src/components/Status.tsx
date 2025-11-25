@@ -1,6 +1,6 @@
 // components/Status.tsx
 
-import React, { act } from "react";
+import React from "react";
 import type { Activity } from "@/types/monster";
 import { CurrentExperienceBar } from "./CurrentExperienceBar";
 import { ExperiencesPerGenres } from "./ExperiencesPerGenres";
