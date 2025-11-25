@@ -33,7 +33,7 @@ body {
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
 }
 
-/* ラベルやインプット、ボタンの共通クラス…（前回のもの） */
+/* ラベルやインプット、ボタンの共通クラス*/
 .form-field { margin-bottom: 16px; }
 .form-label { display: block; font-size: 13px; margin-bottom: 6px; }
 

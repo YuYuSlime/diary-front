@@ -1,24 +1,7 @@
 "use client";
-import { redirect } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-type Activity = {
-  activity_genre_id: number;
-  activity_name: string | null;
-  experience: number;
-};
-
-type SpecieData = {
-  image_url: string;
-  max_experience: number;
-};
-
-type CurrentMonsterResponse = {
-  nickname: string;
-  current_experience: number;
-  activities: Activity[];
-  specie_data: SpecieData;
-};
+import type { CurrentMonsterResponse } from "@/types/monster";
 
 export default function Home() {
   const router = useRouter();
