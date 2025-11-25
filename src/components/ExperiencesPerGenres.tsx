@@ -1,5 +1,3 @@
-// components/ExperiencesPerGenres.tsx
-
 import React from "react";
 import type { Activity } from "@/types/monster";
 

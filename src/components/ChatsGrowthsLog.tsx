@@ -1,4 +1,3 @@
-// src/components/ChatsGrowthsLog.tsx
 "use client";
 
 import React from "react";
