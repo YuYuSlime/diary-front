@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import type { CurrentMonsterResponse } from "@/types/monster";
 import { Status } from "@/components/Status";
 import ChatSection from "@/components/ChatSection";
+import Image from "next/image";
 
 export default function Home() {
   const router = useRouter();
@@ -68,6 +69,29 @@ export default function Home() {
           activities={data.activities}
           currentExperience={data.current_experience}
           maxExperience={data.specie_data.max_experience}
+        />
+      </div>
+      <div
+        style={{
+          position: "absolute",
+          top: "10vh",
+          left: "50%",
+          transform: "translateX(-50%)",
+          width: "40vw",
+          height: "30vh",
+          display: "flex",
+          justifyContent: "center",
+          alignItems: "center",
+          pointerEvents: "none",
+        }}
+      >
+        <Image
+          src={`/monster_pics/${data.specie_data.image_url}`}
+          alt={data.nickname}
+          width={200}
+          height={200}
+          style={{ objectFit: "contain" }}
+          priority
         />
       </div>
       <div
