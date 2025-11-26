@@ -41,7 +41,6 @@ export default function CreateMonsterPage() {
         },
         credentials: "include",
         body: JSON.stringify({
-          // バックエンドの想定どおり {"name": "..."} だけを送る
           name: monsterName,
         }),
       });
@@ -50,7 +49,6 @@ export default function CreateMonsterPage() {
       console.log("new monster body:", bodyText);
 
       if (res.status === 204) {
-        // 204 No Content が返ってきたらルートへ遷移
         router.push("/");
       } else {
         console.error("create monster failed, status:", res.status);
