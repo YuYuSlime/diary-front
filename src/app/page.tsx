@@ -17,6 +17,7 @@ export default function Home() {
 
     if (res.status === 401) {
       router.push("/login");
+      return;
     }
     if (!res.ok) {
       throw new Error(`GET /api/v1/current_monster HTTP ${res.status}`);
