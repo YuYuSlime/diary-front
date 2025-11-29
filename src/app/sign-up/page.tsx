@@ -21,9 +21,11 @@ export default function SignUpPage() {
         },
         credentials: "include",
         body: JSON.stringify({
-          email: email,
-          password: password,
-          name: name,
+          user: {
+            email: email,
+            password: password,
+            name: name,
+          },
         }),
       });
 
