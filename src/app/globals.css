@@ -1,11 +1,24 @@
 @import "tailwindcss";
+@font-face {
+  font-family: "MatisseProB";
+
+  src:
+    local("FOT-マティス Pro B"),
+    local("FOT-Matisse Pro B"),
+    local("MatissePro-B"),
+    url("/fonts/MatissePro-B.woff2") format("woff2");
+
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
 
 html,
 body {
   height: 100%;
   margin: 0;
   padding: 0;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: "MatisseProB", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   background-color: #f7e7ce;
   color: #3f3f3f;
 }
