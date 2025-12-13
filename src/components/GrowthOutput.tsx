@@ -21,26 +21,14 @@ const GENRE_LABELS: Record<number, string> = {
 const GrowthOutput: React.FC<GrowthOutputProps> = ({ nickname, growths }) => {
   if (!growths.length) {
     return (
-      <div
-        style={{
-          fontSize: "11px",
-          opacity: 0.8,
-          marginLeft: "4px",
-        }}
-      >
+      <div className="log-block log-text growth-empty log-gap-top">
         ステータス変動はありませんでした。
       </div>
     );
   }
 
   return (
-    <div
-      style={{
-        marginLeft: "4px",
-        marginTop: "2px",
-        fontSize: "11px",
-      }}
-    >
+    <div className="log-block log-text growth-output log-gap-top">
       {growths.map((g, index) => {
         const label = GENRE_LABELS[g.activity_genre_id] ?? "ステータス";
         return (

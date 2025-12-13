@@ -20,7 +20,7 @@ body {
   margin: 0;
   padding: 0;
   font-family: "MatisseProB", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-  background-color: #f7e7ce;
+  background-color: #d9c4a3;
   color: #3f3f3f;
 }
 
@@ -163,4 +163,61 @@ body {
   position: absolute;
   top: 8px;
   right: 8px;
+}
+
+
+.underline-bleed-2 {
+  position: relative;
+  padding-bottom: 2px;
+}
+
+.underline-bleed-2::after {
+  content: "";
+  position: absolute;
+  left: -2px;
+  right: -2px;
+  bottom: 0;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.35;
+}
+
+:root {
+  --log-indent-x: 4px;
+  --log-pad-x: 2px;
+  --log-gap-y: 2px;
+  --log-radius: 8px;
+}
+
+
+.log-block {
+  margin-left: var(--log-indent-x);
+}
+
+.log-text {
+  padding-left: var(--log-pad-x);
+  padding-right: var(--log-pad-x);
+}
+
+.log-gap-top {
+  margin-top: var(--log-gap-y);
+}
+
+.user-input {
+  align-self: flex-start;
+  max-width: 90%;
+  padding-top: 6px;
+  padding-bottom: 6px;
+  border-radius: var(--log-radius);
+  font-size: 12px;
+  word-break: break-word;
+}
+
+.growth-output {
+  font-size: 11px;
+}
+
+.growth-empty {
+  font-size: 11px;
+  opacity: 0.8;
 }

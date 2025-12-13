@@ -27,14 +27,15 @@ const ChatsGrowthsLog: React.FC<ChatsGrowthsLogProps> = ({
       style={{
         display: "flex",
         flexDirection: "column",
-        gap: 8,
-        fontSize: "12px",
       }}
     >
       {chats.map((chat) => (
         <div key={chat.chat_id} style={{ marginBottom: 4 }}>
-          <UserInput content={chat.content} />
-          <GrowthOutput nickname={nickname} growths={chat.growths} />
+            <UserInput content={chat.content} />
+
+          <div className="underline-bleed-2">
+            <GrowthOutput nickname={nickname} growths={chat.growths} />
+          </div>
         </div>
       ))}
     </div>

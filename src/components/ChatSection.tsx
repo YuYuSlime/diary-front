@@ -89,6 +89,7 @@ const ChatSection: React.FC<ChatSectionProps> = ({
           opacity: 0.8,
           marginBottom: "8px",
         }}
+        className="underline-bleed-2"
       >
         {nickname} の成長記録
       </div>
