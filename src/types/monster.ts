@@ -14,4 +14,5 @@ export type CurrentMonsterResponse = {
   current_experience: number;
   activities: Activity[];
   specie_data: SpecieData;
+  evolvable: boolean;
 };

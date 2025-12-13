@@ -5,10 +5,13 @@ import type { CurrentMonsterResponse } from "@/types/monster";
 import { Status } from "@/components/Status";
 import ChatSection from "@/components/ChatSection";
 import Image from "next/image";
+import { EvolveButton } from "@/components/EvolveButton";
 
 export default function Home() {
   const router = useRouter();
   const [data, setData] = useState<CurrentMonsterResponse | null>(null);
+  const [showEvolvable, setShowEvolvable] = useState(false);
+
   const fetchMonster = async () => {
     const res = await fetch("/api/v1/current_monster", {
       credentials: "include",
@@ -25,6 +28,7 @@ export default function Home() {
 
     const json: CurrentMonsterResponse = await res.json();
     setData(json);
+    setShowEvolvable(Boolean(json.evolvable));
   };
   useEffect(() => {
     fetchMonster();
@@ -33,6 +37,10 @@ export default function Home() {
   const handleGrowthApplied = () => {
     fetchMonster();
   };
+
+  const postEvolveRequest = async()  =>{
+
+  }
 
   if (!data) {
     return (
@@ -83,9 +91,18 @@ export default function Home() {
           display: "flex",
           justifyContent: "center",
           alignItems: "center",
-          pointerEvents: "none",
         }}
       >
+        <div
+          style={{
+            width: "100%",
+            height: "100%",
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
+            pointerEvents: "none",
+            }}
+        >
         <Image
           src={`/monster_pics/${data.specie_data.image_url}`}
           alt={data.nickname}
@@ -94,7 +111,10 @@ export default function Home() {
           style={{ objectFit: "contain" }}
           priority
         />
+        <EvolveButton evolvable={showEvolvable} onClickEvolveButton={postEvolveRequest}/>
+        </div>
       </div>
+      
       <div
         style={{
           position: "absolute",
