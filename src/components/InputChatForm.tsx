@@ -53,18 +53,21 @@ const InputChatForm: React.FC<InputChatFormProps> = ({
         style={{
           padding: "6px 10px",
           borderRadius: "999px",
-          border: "none",
-          fontSize: "12px",
-          fontWeight: 600,
+          border: "2px",
+          borderColor: "#000000",
           cursor: disabled || !value.trim() ? "default" : "pointer",
           backgroundColor:
-            disabled || !value.trim() ? "rgba(255, 255, 255, 0.2)" : "#ffffff",
-          color: "#000000",
+            disabled || !value.trim() ? "rgba(255, 255, 255, 0.2)" : "#000000",
           opacity: disabled ? 0.6 : 1,
           transition: "background-color 0.1s ease, opacity 0.1s ease",
         }}
-      >
-        送信
+      >   
+      <i className="bi bi-send" 
+        style={{
+          color: "#ffffff",
+          opacity: disabled ? 0.6 : 1,
+        }}
+      />
       </button>
     </form>
   );
