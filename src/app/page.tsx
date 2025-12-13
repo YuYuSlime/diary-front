@@ -1,16 +1,19 @@
 "use client";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import type { CurrentMonsterResponse } from "@/types/monster";
+import type { CurrentMonsterResponse, EvolveResult } from "@/types/monster";
 import { Status } from "@/components/Status";
 import ChatSection from "@/components/ChatSection";
 import Image from "next/image";
 import { EvolveButton } from "@/components/EvolveButton";
+import { NewEvolveFormModal } from "@/components/NewEvolveFormModal";
 
 export default function Home() {
   const router = useRouter();
   const [data, setData] = useState<CurrentMonsterResponse | null>(null);
   const [showEvolvable, setShowEvolvable] = useState(false);
+  const [isEvolveModalOpen, setIsEvolveModalOpen] = useState(false);
+  const [evolveResult, setEvolveResult] = useState<EvolveResult | null>(null);
 
   const fetchMonster = async () => {
     const res = await fetch("/api/v1/current_monster", {
@@ -38,9 +41,27 @@ export default function Home() {
     fetchMonster();
   };
 
-  const postEvolveRequest = async()  =>{
+    const postEvolveRequest = async () => {
+    if (!data) return;
 
-  }
+    const res = await fetch("/api/v1/evolve", {
+      method: "POST",
+      credentials: "include",
+      headers: {
+        Accept: "application/json",
+        "Content-Type": "application/json",
+      }
+    });
+
+    if (!res.ok) {
+      throw new Error(`POST /api/v1/evolve HTTP ${res.status}`);
+    }
+
+    const json = (await res.json()) as EvolveResult;
+    setEvolveResult(json);
+    setIsEvolveModalOpen(true);
+    await fetchMonster();
+  };
 
   if (!data) {
     return (
@@ -61,6 +82,15 @@ export default function Home() {
         overflow: "hidden",
       }}
     >
+      {evolveResult && (
+        <NewEvolveFormModal
+          isOpen={isEvolveModalOpen}
+          onClose={() => setIsEvolveModalOpen(false)}
+          default_name={evolveResult.default_name}
+          description={evolveResult.description}
+          image_url={evolveResult.image_url}
+        />
+      )}
       <div
         style={{
           position: "absolute",
