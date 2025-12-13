@@ -72,16 +72,7 @@ export default function Home() {
   }
 
   return (
-    <main
-      style={{
-        position: "relative",
-        width: "100vw",
-        height: "100vh",
-        padding: 0,
-        margin: 0,
-        overflow: "hidden",
-      }}
-    >
+    <main className="stage">
       {evolveResult && (
         <NewEvolveFormModal
           isOpen={isEvolveModalOpen}
@@ -91,6 +82,7 @@ export default function Home() {
           image_url={evolveResult.image_url}
         />
       )}
+
       <div
         style={{
           position: "absolute",
@@ -110,6 +102,7 @@ export default function Home() {
           maxExperience={data.specie_data.max_experience}
         />
       </div>
+
       <div
         style={{
           position: "absolute",
@@ -123,28 +116,33 @@ export default function Home() {
           alignItems: "center",
         }}
       >
-        <div
-          style={{
-            width: "100%",
-            height: "100%",
-            display: "flex",
-            justifyContent: "center",
-            alignItems: "center",
-            pointerEvents: "none",
+        <div style={{ position: "relative", width: "100%", height: "100%" }}>
+          <div
+            style={{
+              width: "100%",
+              height: "100%",
+              display: "flex",
+              justifyContent: "center",
+              alignItems: "center",
+              pointerEvents: "none",
             }}
-        >
-        <Image
-          src={`/monster_pics/${data.specie_data.image_url}`}
-          alt={data.nickname}
-          width={200}
-          height={200}
-          style={{ objectFit: "contain" }}
-          priority
-        />
-        <EvolveButton evolvable={showEvolvable} onClickEvolveButton={postEvolveRequest}/>
+          >
+            <Image
+              src={`/monster_pics/${data.specie_data.image_url}`}
+              alt={data.nickname}
+              width={200}
+              height={200}
+              style={{ objectFit: "contain" }}
+              priority
+            />
+          </div>
+          <EvolveButton
+            evolvable={showEvolvable}
+            onClickEvolveButton={postEvolveRequest}
+          />
         </div>
       </div>
-      
+
       <div
         style={{
           position: "absolute",
@@ -159,10 +157,7 @@ export default function Home() {
           overflowY: "auto",
         }}
       >
-        <ChatSection
-          nickname={data.nickname}
-          onGrowthApplied={handleGrowthApplied}
-        />
+        <ChatSection nickname={data.nickname} onGrowthApplied={handleGrowthApplied} />
       </div>
     </main>
   );

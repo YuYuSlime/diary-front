@@ -1,4 +1,5 @@
 @import "tailwindcss";
+
 @font-face {
   font-family: "MatisseProB";
 
@@ -47,8 +48,15 @@ body {
 }
 
 /* ラベルやインプット、ボタンの共通クラス*/
-.form-field { margin-bottom: 16px; }
-.form-label { display: block; font-size: 13px; margin-bottom: 6px; }
+.form-field {
+  margin-bottom: 16px;
+}
+
+.form-label {
+  display: block;
+  font-size: 13px;
+  margin-bottom: 6px;
+}
 
 .input-text {
   width: 100%;
@@ -118,4 +126,41 @@ body {
   opacity: 0.6;
   cursor: default;
   box-shadow: none;
+}
+
+.stage {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+}
+
+.overlay-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-backdrop {
+  background-color: rgba(0, 0, 0, 0.4);
+}
+
+.modal {
+  position: relative;
+  background-color: #fff;
+  padding: 16px;
+  max-width: 420px;
+  width: calc(100% - 32px);
+}
+
+.modal-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
 }

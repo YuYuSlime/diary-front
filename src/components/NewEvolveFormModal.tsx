@@ -24,34 +24,14 @@ export function NewEvolveFormModal({
     <div
       role="dialog"
       aria-modal="true"
-      style={{
-        position: "fixed",
-        inset: 0,
-        display: "flex",
-        justifyContent: "center",
-        alignItems: "center",
-        backgroundColor: "rgba(0,0,0,0.4)",
-        zIndex: 1000,
-      }}
+      className="overlay overlay-center modal-backdrop"
     >
-      <div
-        style={{
-          position: "relative",
-          backgroundColor: "#fff",
-          padding: 16,
-          maxWidth: 420,
-          width: "calc(100% - 32px)",
-        }}
-      >
+      <div className="modal">
         <button
           type="button"
           onClick={onClose}
           aria-label="閉じる"
-          style={{
-            position: "absolute",
-            top: 8,
-            right: 8,
-          }}
+          className="modal-close"
         >
           ×
         </button>
