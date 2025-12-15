@@ -1,19 +1,52 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import React, { useState } from "react";
+import { useRouter } from "next/navigation";
+import VerificationCodeForm from "@/components/VerificationCodeForm";
 
 export default function SignUpPage() {
   const router = useRouter();
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [name, setName] = useState("");
 
-  const UserSignUpRequest = async (e: React.FormEvent<HTMLFormElement>) => {
+  const [email, setEmail] = useState("");
+  const [emailSent, setEmailSent] = useState(false);
+
+  const [verificationCode, setVerificationCode] = useState("");
+  const [error, setError] = useState<string | null>(null);
+
+  const submitEmailRegistration = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    setError(null);
 
     try {
-      const res = await fetch("/api/v1/sign_up", {
+      const res = await fetch("/api/v1/email_registration", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        credentials: "include",
+        body: JSON.stringify({ email }),
+      });
+
+      if (res.status === 204) {
+        setEmailSent(true);
+        return;
+      }
+
+      const bodyText = await res.text();
+      console.error("email_registration failed:", res.status, bodyText);
+      setError("メール送信に失敗しました");
+    } catch (err) {
+      console.error(err);
+      setError("メール送信に失敗しました");
+    }
+  };
+
+  const submitEmailConfirmation = async () => {
+    setError(null);
+
+    try {
+      const res = await fetch("/api/v1/email_confirmation", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -21,22 +54,22 @@ export default function SignUpPage() {
         },
         credentials: "include",
         body: JSON.stringify({
-          email: email,
-          password: password,
-          name: name,
+          email,
+          verification_code: verificationCode,
         }),
       });
 
-      const bodyText = await res.text();
-      console.log("sign up body:", bodyText);
-
       if (res.status === 200) {
-        router.push("/create-monster");
-      } else {
-        console.error("sign up failed, status:", res.status);
+        router.push("/info-registration");
+        return;
       }
+
+      const bodyText = await res.text();
+      console.error("email_confirmation failed:", res.status, bodyText);
+      setError("認証コードが正しくないか、期限切れです");
     } catch (err) {
       console.error(err);
+      setError("認証に失敗しました");
     }
   };
 
@@ -44,11 +77,11 @@ export default function SignUpPage() {
     <main className="page-center">
       <div className="card">
         <h1 className="card-title">アカウント作成</h1>
-        <p className="card-subtitle">
-          メールアドレス・パスワード・名前を入力してください。
-        </p>
+        <p className="card-subtitle">メールアドレスを入力してください。</p>
 
-        <form id="sign-up-form" onSubmit={UserSignUpRequest}>
+        {error && <p className="error-text">{error}</p>}
+
+        <form id="email-registration-form" onSubmit={submitEmailRegistration}>
           <div className="form-field">
             <label htmlFor="email" className="form-label">
               メールアドレス
@@ -57,42 +90,33 @@ export default function SignUpPage() {
               id="email"
               className="input-text"
               value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="example@email.com"
+              onChange={(e) => {
+                setEmail(e.target.value);
+                if (emailSent) {
+                  setEmailSent(false);
+                  setVerificationCode("");
+                }
+              }}
             />
           </div>
 
-          <div className="form-field">
-            <label htmlFor="password" className="form-label">
-              パスワード
-            </label>
-            <input
-              id="password"
-              type="password"
-              className="input-text"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder="••••••••"
-            />
-          </div>
-
-          <div className="form-field">
-            <label htmlFor="name" className="form-label">
-              名前
-            </label>
-            <input
-              id="name"
-              className="input-text"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              placeholder="名前を入力"
-            />
-          </div>
-
-          <button type="submit" className="btn btn-primary">
-            アカウントを作成
-          </button>
+          {!emailSent && <button type="submit" className="btn btn-primary">
+            認証コードを送信
+          </button>}
         </form>
+        {emailSent && (
+          <div style={{ marginTop: 16 }}>
+            <p className="card-subtitle">
+              6桁の認証コードを送信しました。
+            </p>
+
+            <VerificationCodeForm
+              value={verificationCode}
+              onChange={setVerificationCode}
+              onSubmit={submitEmailConfirmation}
+            />
+          </div>
+        )}
       </div>
     </main>
   );
