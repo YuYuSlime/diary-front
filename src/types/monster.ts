@@ -14,4 +14,11 @@ export type CurrentMonsterResponse = {
   current_experience: number;
   activities: Activity[];
   specie_data: SpecieData;
+  evolvable: boolean;
+};
+
+export type EvolveResult = {
+  default_name: string;
+  description: string;
+  image_url: string;
 };
