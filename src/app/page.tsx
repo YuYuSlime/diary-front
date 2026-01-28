@@ -7,6 +7,7 @@ import ChatSection from "@/components/ChatSection";
 import Image from "next/image";
 import { EvolveButton } from "@/components/EvolveButton";
 import { NewEvolveFormModal } from "@/components/NewEvolveFormModal";
+import HeaderBar from "../components/header/HeaderBar";
 
 export default function Home() {
   const router = useRouter();
@@ -41,7 +42,7 @@ export default function Home() {
     fetchMonster();
   };
 
-    const postEvolveRequest = async () => {
+  const postEvolveRequest = async () => {
     if (!data) return;
 
     const res = await fetch("/api/v1/evolve", {
@@ -50,7 +51,7 @@ export default function Home() {
       headers: {
         Accept: "application/json",
         "Content-Type": "application/json",
-      }
+      },
     });
 
     if (!res.ok) {
@@ -72,92 +73,98 @@ export default function Home() {
   }
 
   return (
-    <main className="stage">
-      {evolveResult && (
-        <NewEvolveFormModal
-          isOpen={isEvolveModalOpen}
-          onClose={() => setIsEvolveModalOpen(false)}
-          default_name={evolveResult.default_name}
-          description={evolveResult.description}
-          image_url={evolveResult.image_url}
-        />
-      )}
+    <>
+      <HeaderBar />
+      <main className="stage">
+        {evolveResult && (
+          <NewEvolveFormModal
+            isOpen={isEvolveModalOpen}
+            onClose={() => setIsEvolveModalOpen(false)}
+            default_name={evolveResult.default_name}
+            description={evolveResult.description}
+            image_url={evolveResult.image_url}
+          />
+        )}
 
-      <div
-        style={{
-          position: "absolute",
-          top: "0",
-          left: "0",
-          width: "33.33vw",
-          height: "25vh",
-          padding: "4px",
-          boxSizing: "border-box",
-          border: "4px",
-        }}
-      >
-        <Status
-          nickname={data.nickname}
-          activities={data.activities}
-          currentExperience={data.current_experience}
-          maxExperience={data.specie_data.max_experience}
-        />
-      </div>
-
-      <div
-        style={{
-          position: "absolute",
-          top: "10vh",
-          left: "50%",
-          transform: "translateX(-50%)",
-          width: "40vw",
-          height: "30vh",
-          display: "flex",
-          justifyContent: "center",
-          alignItems: "center",
-        }}
-      >
-        <div style={{ position: "relative", width: "100%", height: "100%" }}>
-          <div
-            style={{
-              width: "100%",
-              height: "100%",
-              display: "flex",
-              justifyContent: "center",
-              alignItems: "center",
-              pointerEvents: "none",
-            }}
-          >
-            <Image
-              src={`/monster_pics/${data.specie_data.image_url}`}
-              alt={data.nickname}
-              width={200}
-              height={200}
-              style={{ objectFit: "contain" }}
-              priority
-            />
-          </div>
-          <EvolveButton
-            evolvable={showEvolvable}
-            onClickEvolveButton={postEvolveRequest}
+        <div
+          style={{
+            position: "absolute",
+            top: "0",
+            left: "0",
+            width: "33.33vw",
+            height: "25vh",
+            padding: "4px",
+            boxSizing: "border-box",
+            border: "4px",
+          }}
+        >
+          <Status
+            nickname={data.nickname}
+            activities={data.activities}
+            currentExperience={data.current_experience}
+            maxExperience={data.specie_data.max_experience}
           />
         </div>
-      </div>
 
-      <div
-        style={{
-          position: "absolute",
-          bottom: 0,
-          left: 0,
-          width: "100vw",
-          height: "50vh",
-          backgroundColor: "#f7e7ce",
-          padding: 8,
-          boxSizing: "border-box",
-          overflowY: "auto",
-        }}
-      >
-        <ChatSection nickname={data.nickname} onGrowthApplied={handleGrowthApplied} />
-      </div>
-    </main>
+        <div
+          style={{
+            position: "absolute",
+            top: "10vh",
+            left: "50%",
+            transform: "translateX(-50%)",
+            width: "40vw",
+            height: "30vh",
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
+          }}
+        >
+          <div style={{ position: "relative", width: "100%", height: "100%" }}>
+            <div
+              style={{
+                width: "100%",
+                height: "100%",
+                display: "flex",
+                justifyContent: "center",
+                alignItems: "center",
+                pointerEvents: "none",
+              }}
+            >
+              <Image
+                src={`/monster_pics/${data.specie_data.image_url}`}
+                alt={data.nickname}
+                width={200}
+                height={200}
+                style={{ objectFit: "contain" }}
+                priority
+              />
+            </div>
+            <EvolveButton
+              evolvable={showEvolvable}
+              onClickEvolveButton={postEvolveRequest}
+            />
+          </div>
+        </div>
+
+        <div
+          style={{
+            position: "absolute",
+            bottom: 0,
+            left: 0,
+            width: "100vw",
+            height: "50vh",
+            backgroundColor: "#f7e7ce",
+            padding: 8,
+            boxSizing: "border-box",
+            overflowY: "auto",
+          }}
+        >
+          <ChatSection
+            nickname={data.nickname}
+            onGrowthApplied={handleGrowthApplied}
+          />
+        </div>
+      </main>
+    </>
   );
 }
