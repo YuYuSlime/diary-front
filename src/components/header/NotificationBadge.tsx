@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from "react";
+import NotificationsList from "./NotificationList";
 import type {
   NotificationItem,
   NotificationsIndexResponse,
@@ -43,7 +44,9 @@ const NotificationBadge: React.FC = () => {
       </button>
 
       {isOpen && (
-        <div style={{ position: "absolute", top: "100%", right: 0 }}></div>
+        <div style={{ position: "absolute", top: "100%", right: 0 }}>
+          <NotificationsList notifications={notifications} />
+        </div>
       )}
     </div>
   );
