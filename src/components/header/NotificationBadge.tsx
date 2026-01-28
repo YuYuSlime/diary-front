@@ -39,7 +39,7 @@ const NotificationBadge: React.FC = () => {
   return (
     <div style={{ position: "relative" }}>
       <button type="button" onClick={() => setIsOpen((v) => !v)}>
-        🔔 {unreadCount}
+        <i className="bi bi-bell-fill" /> {unreadCount}
       </button>
 
       {isOpen && (
